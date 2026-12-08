@@ -600,6 +600,9 @@ replace_aapt2() {
 }
 
 main() {
+  if [[ $(uname -s) != Linux || $(uname -m) != aarch64 ]]; then
+    fail "This helper is for Linux ARM64/Proot. Use the Gradle Wrapper for desktop builds."
+  fi
   SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
   cd "$SCRIPT_DIR"
 
